@@ -1,0 +1,40 @@
+# Exemplo de configuração do Thanos objstore para S3
+# Este arquivo mostra como configurar a conexão com S3
+# Copie e renomeie para objstore-config.yaml
+
+# Para S3 (AWS)
+type: S3
+config:
+  bucket: my-bucket
+  endpoint: s3.amazonaws.com
+  access_key: YOUR_ACCESS_KEY
+  secret_key: YOUR_SECRET_KEY
+  insecure: false
+  signature_version2: false
+  encrypt_sse: false
+  http_config:
+    idle_conn_timeout: 90s
+
+# Para S3 compatível (MinIO, etc)
+# type: S3
+# config:
+#   bucket: my-bucket
+#   endpoint: minio.example.com:9000
+#   access_key: minioadmin
+#   secret_key: minioadmin
+#   insecure: true
+#   signature_version2: false
+
+# Para GCS (Google Cloud Storage)
+# type: GCS
+# config:
+#   bucket: my-bucket
+#   service_account: /path/to/sa.json
+
+# Para Azure
+# type: AZURE
+# config:
+#   storage_account: mystorageaccount
+#   storage_account_key: YOUR_STORAGE_KEY
+#   container: mycontainer
+#   max_retries: 0
